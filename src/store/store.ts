@@ -1,4 +1,4 @@
-import { applyMiddleware, combineReducers, createStore } from "redux";
+import { applyMiddleware, combineReducers, compose, createStore } from "redux";
 import { thunk, type ThunkAction } from "redux-thunk";
 import { reducer as formReducer, type FormAction } from "redux-form";
 import { authReducer, type AuthAction } from "./authReducer";
@@ -32,8 +32,16 @@ const rootReducer = combineReducers({
   usersPage: usersReducer,
 });
 
+declare global {
+  interface Window {
+    __REDUX_DEVTOOLS_EXTENSION_COMPOSE__?: typeof compose;
+  }
+}
+
+const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
+
 export const store = createStore(
   rootReducer,
   undefined,
-  applyMiddleware(thunk),
+  composeEnhancers(applyMiddleware(thunk)),
 );
