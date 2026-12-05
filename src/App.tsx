@@ -1,8 +1,9 @@
-import { Component } from "react";
-import { connect } from "react-redux";
-import { Route } from "react-router-dom";
+import { Component, type ComponentType } from "react";
+import { compose } from "redux";
+import { connect, Provider } from "react-redux";
+import { BrowserRouter, Route, withRouter } from "react-router-dom";
 import { initializeApp } from "./store/appReducer";
-import type { RootState } from "./store/store";
+import { store, type RootState } from "./store/store";
 import Preloader from "./components/UI/Preloader/Preloader";
 import HeaderContainer from "./components/Header/HeaderContainer";
 import Sidebar from "./components/Sidebar/Sidebar";
@@ -51,4 +52,19 @@ class App extends Component<AppProps> {
   }
 }
 
-export default connect(mapStateToProps, { initializeApp })(App);
+const AppContainer = compose<ComponentType>(
+  withRouter,
+  connect(mapStateToProps, {initializeApp})
+)(App);
+
+const SocialNetApp = () => {
+  return (
+    <BrowserRouter>
+      <Provider store={store}>
+        <AppContainer/>
+      </Provider>
+    </BrowserRouter>
+  );
+};
+
+export default SocialNetApp;
