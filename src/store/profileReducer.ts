@@ -1,4 +1,5 @@
 import type { ProfileType } from "../models/profile";
+import type { UserPhotos } from "../models/user";
 import { generateId } from "../utils/helpers";
 import type { RootThunk } from "./store";
 import { profileAPI } from "../api/api";
@@ -16,6 +17,7 @@ const PROFILE_ACTION_TYPES = {
   ADD_NEW_POST: "social-net/profile/ADD-NEW-POST",
   DELETE_POST: "social-net/profile/DELETE-POST",
   SET_USER_STATUS: "social-net/profile/SET-USER-STATUS",
+  SET_USER_PHOTOS: "social-net/profile/SET-USER-PHOTOS",
 } as const;
 
 export type PostType = {
@@ -33,6 +35,7 @@ export type ProfilePage = {
 export type ProfileAction =
   | ReturnType<typeof setUserProfile>
   | ReturnType<typeof setUserStatus>
+  | ReturnType<typeof setUserPhotos>
   | ReturnType<typeof addNewPostAC>
   | ReturnType<typeof deletePostAC>;
 
@@ -52,6 +55,12 @@ export const profileReducer = (
     }
     case PROFILE_ACTION_TYPES.SET_USER_STATUS: {
       return { ...state, status: action.status };
+    }
+    case PROFILE_ACTION_TYPES.SET_USER_PHOTOS: {
+      return {
+        ...state,
+        profile: { ...state.profile, photos: action.photos } as ProfileType,
+      };
     }
     case PROFILE_ACTION_TYPES.ADD_NEW_POST: {
       const newPost: PostType = {
@@ -95,6 +104,10 @@ export const deletePostAC = (postId: string) => {
   return { type: PROFILE_ACTION_TYPES.DELETE_POST, postId };
 };
 
+export const setUserPhotos = (photos: UserPhotos) => {
+  return { type: PROFILE_ACTION_TYPES.SET_USER_PHOTOS, photos };
+};
+
 // Thunk Creators
 export const getUserProfile =
   (userId: number): RootThunk =>
@@ -115,6 +128,16 @@ export const updateUserStatus = (newStatus: string): RootThunk => {
     const data = await profileAPI.updateUserStatus(newStatus);
     if (data.resultCode === 0) {
       dispatch(setUserStatus(newStatus));
+    }
+  };
+};
+
+export const saveAvatar = (file: File): RootThunk => {
+  return async (dispatch) => {
+    const data = await profileAPI.saveUserAvatar(file);
+
+    if (data.resultCode === 0) {
+      dispatch(setUserPhotos(data.data.photos));
     }
   };
 };

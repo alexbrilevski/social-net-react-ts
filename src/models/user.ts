@@ -1,10 +1,12 @@
+export type UserPhotos = {
+  small: string | null;
+  large: string | null;
+};
+
 export type User = {
-  id: number,
-  name: string,
-  status: string,
-  photos: {
-    large: string,
-    small: string,
-  };
-  followed: boolean,
+  id: number;
+  name: string;
+  status: string;
+  photos: UserPhotos;
+  followed: boolean;
 };

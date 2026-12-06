@@ -5,22 +5,32 @@ import PostListContainer from "./PostsList/PostListContainer";
 import Preloader from "../../components/UI/Preloader/Preloader";
 
 type ProfileProps = {
+  isOwner: boolean,
   profile: ProfileType | null,
   status: string,
   updateUserStatus: (status: string) => void,
+  saveAvatar: (file: File) => void,
 };
 
-const Profile: FC<ProfileProps> = ({ profile, status, updateUserStatus }) => {
+const Profile: FC<ProfileProps> = ({
+  isOwner,
+  profile,
+  status,
+  updateUserStatus,
+  saveAvatar,
+}) => {
   if (!profile) {
-    return <Preloader />
+    return <Preloader />;
   }
 
   return (
     <div>
       <ProfileInfo
+        isOwner={isOwner}
         profile={profile}
         status={status}
         updateUserStatus={updateUserStatus}
+        saveAvatar={saveAvatar}
       />
       <PostListContainer />
     </div>

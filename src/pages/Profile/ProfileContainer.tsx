@@ -4,7 +4,7 @@ import { connect } from "react-redux";
 import { withRouter, type RouteComponentProps } from "react-router-dom";
 import type { ProfileType } from "../../models/profile";
 import type { RootState } from "../../store/store";
-import { getUserProfile, getUserStatus, updateUserStatus } from "../../store/profileReducer";
+import { getUserProfile, getUserStatus, saveAvatar, updateUserStatus } from "../../store/profileReducer";
 import Profile from "./Profile";
 import { withAuthRedirect } from "../../components/hoc/withAuthRedirect";
 
@@ -23,6 +23,7 @@ type MapDispatchToProps = {
   getUserProfile: (userId: number) => void,
   getUserStatus: (userId: number) => void,
   updateUserStatus: (status: string) => void,
+  saveAvatar: (file: File) => void,
 };
 
 type ProfileContainerProps = RouteComponentProps<PathParams> & MapStateToProps & MapDispatchToProps;
@@ -37,7 +38,7 @@ const mapStateToProps = (state: RootState): MapStateToProps => {
 };
 
 class ProfileContainer extends Component<ProfileContainerProps> {
-  componentDidMount() {
+  updateUserProfileData() {
     let userId: number | null = Number(this.props.match.params.userId);
 
     if (!userId) {
@@ -54,17 +55,18 @@ class ProfileContainer extends Component<ProfileContainerProps> {
     }
   }
 
-  componentDidUpdate(prevProps: ProfileContainerProps) {
-    const userId = this.props.match.params.userId;
+  componentDidMount() {
+    this.updateUserProfileData();
+  }
 
-    if (userId && userId !== prevProps.match.params.userId) {
-      this.props.getUserProfile(+userId);
-      this.props.getUserStatus(+userId);
+  componentDidUpdate(prevProps: ProfileContainerProps) {
+    if (this.props.match.params.userId !== prevProps.match.params.userId) {
+      this.updateUserProfileData();
     }
   }
 
   render() {
-    const { profile, status, updateUserStatus } = this.props;
+    const { profile, status, updateUserStatus, saveAvatar } = this.props;
 
     if (!profile) {
       return;
@@ -72,16 +74,21 @@ class ProfileContainer extends Component<ProfileContainerProps> {
 
     return (
       <Profile
+        isOwner={!this.props.match.params.userId}
         profile={profile}
         status={status}
         updateUserStatus={updateUserStatus}
+        saveAvatar={saveAvatar}
       />
     );
   }
 };
 
 export default compose<ComponentType>(
-  connect(mapStateToProps, { getUserProfile, getUserStatus, updateUserStatus }),
+  connect(
+    mapStateToProps,
+    { getUserProfile, getUserStatus, updateUserStatus, saveAvatar }
+  ),
   withRouter,
   withAuthRedirect,
 )(ProfileContainer);

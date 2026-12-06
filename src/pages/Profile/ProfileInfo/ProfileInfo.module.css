@@ -5,7 +5,12 @@
   margin-bottom: var(--indent-base);
 }
 
-.user-profile-info img {
+.user-profile-info .user-photo {
+  width: 150px;
+}
+
+.user-photo img {
+  width: 100%;
   border-radius: 50%;
 }
 

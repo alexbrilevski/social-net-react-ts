@@ -1,3 +1,5 @@
+import type { UserPhotos } from "./user";
+
 export type ProfileType = {
   userId: number,
   lookingForAJob: boolean,
@@ -13,8 +15,5 @@ export type ProfileType = {
     youtube?: string,
     mainLink?: string,
   },
-  photos: {
-    small: string,
-    large: string,
-  },
+  photos: UserPhotos,
 };

@@ -1,5 +1,5 @@
 import axios from "axios";
-import type { User } from "../models/user";
+import type { User, UserPhotos } from "../models/user";
 import type { ProfileType } from "../models/profile";
 
 const axiosInstance = axios.create({
@@ -10,10 +10,15 @@ const axiosInstance = axios.create({
   },
 });
 
+
 export type APIResponseData<T = {}> = {
   data: T,
   resultCode: number,
   messages: Array<string>,
+};
+
+type ProfilePhotoResponseData = {
+  photos: UserPhotos,
 };
 
 type UsersResponseData = {
@@ -46,6 +51,18 @@ export const profileAPI = {
   updateUserStatus(status: string) {
     return axiosInstance
       .put<APIResponseData>("profile/status", { status })
+      .then(response => response.data);
+  },
+  saveUserAvatar(photoFile: File) {
+    const requestData = new FormData();
+    requestData.append("image", photoFile);
+
+    return axiosInstance
+      .put<APIResponseData<ProfilePhotoResponseData>>(
+        "profile/photo",
+        requestData,
+        {headers: {"Content-type": "multipart/form-data"}},
+      )
       .then(response => response.data);
   },
 };
