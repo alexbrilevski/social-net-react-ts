@@ -1,4 +1,4 @@
-import { Component, type ComponentType } from "react";
+import { Component, lazy, type ComponentType } from "react";
 import { compose } from "redux";
 import { connect, Provider } from "react-redux";
 import { BrowserRouter, Route, withRouter } from "react-router-dom";
@@ -8,10 +8,9 @@ import Preloader from "./components/UI/Preloader/Preloader";
 import HeaderContainer from "./components/Header/HeaderContainer";
 import Sidebar from "./components/Sidebar/Sidebar";
 import SignInContainer from "./pages/SignIn/SignIn";
-import ProfileContainer from "./pages/Profile/ProfileContainer";
-import MessagesContainer from "./pages/Messages/MessagesContainer";
 import UsersContainer from "./pages/Users/UsersContainer";
 import "./App.css";
+import { withSuspense } from "./components/hoc/withSuspense";
 
 type MapStateToProps = {
   isInitialized: boolean,
@@ -22,6 +21,12 @@ type MapDispatchToProps = {
 };
 
 type AppProps = MapStateToProps & MapDispatchToProps;
+
+const ProfileContainer = lazy(() => import("./pages/Profile/ProfileContainer"));
+const MessagesContainer = lazy(() => import("./pages/Messages/MessagesContainer"));
+
+const SuspendedProfilePage = withSuspense(ProfileContainer);
+const SuspendedMessagesPage = withSuspense(MessagesContainer);
 
 const mapStateToProps = (state: RootState): MapStateToProps => ({
   isInitialized: state.app.isInitialized,
@@ -43,8 +48,8 @@ class App extends Component<AppProps> {
         <Sidebar />
         <main className="main-content">
           <Route path="/login" render={() => <SignInContainer />} />
-          <Route path="/profile/:userId?" render={() => <ProfileContainer />} />
-          <Route path="/messages/:chatId?" render={() => <MessagesContainer />} />
+          <Route path="/profile/:userId?" render={() => <SuspendedProfilePage />} />
+          <Route path="/messages/:chatId?" render={() => <SuspendedMessagesPage />} />
           <Route path="/users" render={() => <UsersContainer />} />
         </main>
       </div>
