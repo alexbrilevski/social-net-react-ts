@@ -10,6 +10,7 @@ type ProfileProps = {
   status: string,
   updateUserStatus: (status: string) => void,
   saveAvatar: (file: File) => void,
+  saveProfile: (profile: ProfileType) => Promise<{}>,
 };
 
 const Profile: FC<ProfileProps> = ({
@@ -18,6 +19,7 @@ const Profile: FC<ProfileProps> = ({
   status,
   updateUserStatus,
   saveAvatar,
+  saveProfile,
 }) => {
   if (!profile) {
     return <Preloader />;
@@ -31,6 +33,7 @@ const Profile: FC<ProfileProps> = ({
         status={status}
         updateUserStatus={updateUserStatus}
         saveAvatar={saveAvatar}
+        saveProfile={saveProfile}
       />
       <PostListContainer />
     </div>

@@ -1,3 +1,4 @@
+import { stopSubmit } from "redux-form";
 import type { ProfileType } from "../models/profile";
 import type { UserPhotos } from "../models/user";
 import { generateId } from "../utils/helpers";
@@ -138,6 +139,23 @@ export const saveAvatar = (file: File): RootThunk => {
 
     if (data.resultCode === 0) {
       dispatch(setUserPhotos(data.data.photos));
+    }
+  };
+};
+
+export const saveProfile = (profile: ProfileType): RootThunk => {
+  return async (dispatch, getState) => {
+    const userId = getState().auth.userId;
+
+    const data = await profileAPI.saveUserProfile(profile);
+
+    if (data.resultCode === 0) {
+      dispatch(getUserProfile(userId as number));
+    } else {
+      const message =
+        data.messages.length > 0 ? data.messages[0] : "Some error";
+      dispatch(stopSubmit("editProfileForm", { _error: message }));
+      return Promise.reject(data.messages[0]);
     }
   };
 };

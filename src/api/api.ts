@@ -17,10 +17,6 @@ export type APIResponseData<T = {}> = {
   messages: Array<string>,
 };
 
-type ProfilePhotoResponseData = {
-  photos: UserPhotos,
-};
-
 type UsersResponseData = {
   items: User[],
   totalCount: number,
@@ -58,11 +54,16 @@ export const profileAPI = {
     requestData.append("image", photoFile);
 
     return axiosInstance
-      .put<APIResponseData<ProfilePhotoResponseData>>(
+      .put<APIResponseData<{ photos: UserPhotos }>>(
         "profile/photo",
         requestData,
         {headers: {"Content-type": "multipart/form-data"}},
       )
+      .then(response => response.data);
+  },
+  saveUserProfile(profile: ProfileType) {
+    return axiosInstance
+      .put<APIResponseData>("profile", profile)
       .then(response => response.data);
   },
 };

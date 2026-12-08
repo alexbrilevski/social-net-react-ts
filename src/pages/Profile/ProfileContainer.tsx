@@ -4,7 +4,13 @@ import { connect } from "react-redux";
 import { withRouter, type RouteComponentProps } from "react-router-dom";
 import type { ProfileType } from "../../models/profile";
 import type { RootState } from "../../store/store";
-import { getUserProfile, getUserStatus, saveAvatar, updateUserStatus } from "../../store/profileReducer";
+import { 
+  getUserProfile, 
+  getUserStatus, 
+  saveAvatar, 
+  saveProfile, 
+  updateUserStatus 
+} from "../../store/profileReducer";
 import Profile from "./Profile";
 import { withAuthRedirect } from "../../components/hoc/withAuthRedirect";
 
@@ -24,6 +30,7 @@ type MapDispatchToProps = {
   getUserStatus: (userId: number) => void,
   updateUserStatus: (status: string) => void,
   saveAvatar: (file: File) => void,
+  saveProfile: (profile: ProfileType) => Promise<{}>,
 };
 
 type ProfileContainerProps = RouteComponentProps<PathParams> & MapStateToProps & MapDispatchToProps;
@@ -66,7 +73,13 @@ class ProfileContainer extends Component<ProfileContainerProps> {
   }
 
   render() {
-    const { profile, status, updateUserStatus, saveAvatar } = this.props;
+    const { 
+      profile, 
+      status, 
+      updateUserStatus, 
+      saveAvatar, 
+      saveProfile, 
+    } = this.props;
 
     if (!profile) {
       return;
@@ -79,6 +92,7 @@ class ProfileContainer extends Component<ProfileContainerProps> {
         status={status}
         updateUserStatus={updateUserStatus}
         saveAvatar={saveAvatar}
+        saveProfile={saveProfile}
       />
     );
   }
@@ -87,7 +101,13 @@ class ProfileContainer extends Component<ProfileContainerProps> {
 export default compose<ComponentType>(
   connect(
     mapStateToProps,
-    { getUserProfile, getUserStatus, updateUserStatus, saveAvatar }
+    { 
+      getUserProfile, 
+      getUserStatus, 
+      updateUserStatus, 
+      saveAvatar, 
+      saveProfile 
+    }
   ),
   withRouter,
   withAuthRedirect,
