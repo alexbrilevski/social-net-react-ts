@@ -80,17 +80,30 @@ export const authAPI = {
       .get<APIResponseData<AuthResponseData>>("auth/me")
       .then(response => response.data);
   },
-  login(email: string, password: string, rememberMe: boolean = false) {
+  login(
+    email: string, 
+    password: string, 
+    rememberMe: boolean = false, 
+    captcha: string | null = null,
+  ) {
     return axiosInstance
       .post<APIResponseData<{userId: number}>>(
         "auth/login", 
-        { email, password, rememberMe }
+        { email, password, rememberMe, captcha }
       )
       .then(response => response.data);
   },
   logout() {
     return axiosInstance
       .delete<APIResponseData>("auth/login")
+      .then(response => response.data);
+  },
+};
+
+export const securityAPI = {
+  getCaptchaUrl() {
+    return axiosInstance
+      .get<{ url: string }>("security/get-captcha-url")
       .then(response => response.data);
   },
 };

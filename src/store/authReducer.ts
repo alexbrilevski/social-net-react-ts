@@ -1,17 +1,19 @@
 import { stopSubmit } from "redux-form";
 import type { RootThunk } from "./store";
-import { authAPI, profileAPI } from "../api/api";
+import { authAPI, profileAPI, securityAPI } from "../api/api";
 
 const AUTH_ACTIONS = {
   SET_AUTH_USER_DATA: "social-net/auth/SET_AUTH_USER_DATA",
   SET_AUTH_USER_PROFILE_DATA: "social-net/auth/SET_AUTH_USER_PROFILE_DATA",
+  SET_CAPTCHA_URL: "social-net/auth/SET_CAPTCHA_URL",
 } as const;
 
 export type AuthInitState = typeof initState;
 
 export type AuthAction =
   | ReturnType<typeof setAuthUserData>
-  | ReturnType<typeof setAuthUserProfileData>;
+  | ReturnType<typeof setAuthUserProfileData>
+  | ReturnType<typeof setCaptchaUrl>;
 
 const initState = {
   userId: null as number | null,
@@ -20,6 +22,7 @@ const initState = {
   fullName: null as string | null,
   photo: null as string | null,
   isAuth: false,
+  captchaUrl: null as string | null,
 };
 
 export const authReducer = (
@@ -29,6 +32,7 @@ export const authReducer = (
   switch (action.type) {
     case AUTH_ACTIONS.SET_AUTH_USER_DATA:
     case AUTH_ACTIONS.SET_AUTH_USER_PROFILE_DATA:
+    case AUTH_ACTIONS.SET_CAPTCHA_URL:
       return {
         ...state,
         ...action.payload,
@@ -58,6 +62,13 @@ export const setAuthUserProfileData = (fullName: string, photo: string) => {
   };
 };
 
+export const setCaptchaUrl = (captchaUrl: string) => {
+  return {
+    type: AUTH_ACTIONS.SET_CAPTCHA_URL,
+    payload: { captchaUrl },
+  };
+};
+
 // Thunk Creators
 export const getAuthUserData = (): RootThunk => async (dispatch) => {
   const data = await authAPI.me();
@@ -69,7 +80,7 @@ export const getAuthUserData = (): RootThunk => async (dispatch) => {
       dispatch(
         setAuthUserProfileData(
           authUserProfile.fullName,
-          authUserProfile.photos.small,
+          authUserProfile.photos.small ?? "",
         ),
       );
     }
@@ -80,12 +91,17 @@ export const login = (
   email: string,
   password: string,
   rememberMe: boolean,
+  captcha: string,
 ): RootThunk => {
   return async (dispatch) => {
-    const data = await authAPI.login(email, password, rememberMe);
+    const data = await authAPI.login(email, password, rememberMe, captcha);
     if (data.resultCode === 0) {
       dispatch(getAuthUserData());
     } else {
+      if (data.resultCode === 10) {
+        dispatch(getCaptchaUrl());
+      }
+
       const message =
         data.messages.length > 0 ? data.messages[0] : "Some error";
       dispatch(stopSubmit("signInForm", { _error: message }));
@@ -98,4 +114,9 @@ export const logout = (): RootThunk => async (dispatch) => {
   if (data.resultCode === 0) {
     dispatch(setAuthUserData(0, "", "", false));
   }
+};
+
+export const getCaptchaUrl = (): RootThunk => async (dispatch) => {
+  let data = await securityAPI.getCaptchaUrl();
+  dispatch(setCaptchaUrl(data.url));
 };

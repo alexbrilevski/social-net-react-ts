@@ -12,25 +12,35 @@ type SignInFormData = {
   email: string,
   password: string,
   rememberMe: boolean,
+  captcha: string,
+};
+
+type SignInFormProps = {
+  captchaUrl: string | null,
 };
 
 type MapStateToProps = {
   isAuth: boolean,
+  captchaUrl: string | null,
 };
 
 type MapDispatchToProps = {
-  login: (email: string, password: string, rememberMe: boolean) => void
+  login: (email: string, password: string, rememberMe: boolean, captcha: string) => void
 };
 
 type SignInProps = MapStateToProps & MapDispatchToProps;
 
-const SignInForm: FC<InjectedFormProps<SignInFormData>> = (props) => {
+const SignInForm: FC<InjectedFormProps<SignInFormData, SignInFormProps> & SignInFormProps> = (props) => {
   return (
     <form onSubmit={props.handleSubmit} className={styles["signin-form"]}>
       {props.error && <div className={styles["form-error"]}>{props.error}</div>}
       {createField(Input, "email", "email", "Email", "email", [required])}
       {createField(Input, "password", "password", "Password", "password", [required])}
       {createField(Input, "checkbox", "remember-me", "Remember me", "checkbox", [])}
+
+      {props.captchaUrl && <img src={props.captchaUrl} alt={"captcha"}/>}
+      {props.captchaUrl && createField(Input, "captcha", "captcha", "Symbols on the image", undefined, [required])}
+
       <div className="form-actions">
         <button>Sign in</button>
       </div>
@@ -38,11 +48,11 @@ const SignInForm: FC<InjectedFormProps<SignInFormData>> = (props) => {
   );
 };
 
-const SignInFormContainer = reduxForm<SignInFormData>({ form: "signInForm" })(SignInForm);
+const SignInFormContainer = reduxForm<SignInFormData, SignInFormProps>({ form: "signInForm" })(SignInForm);
 
 const SignIn: FC<SignInProps> = (props) => {
   const onSignInFormSubmit = (formData: SignInFormData) => {
-    props.login(formData.email, formData.password, formData.rememberMe);
+    props.login(formData.email, formData.password, formData.rememberMe, formData.captcha);
   };
 
   if (props.isAuth) {
@@ -52,13 +62,14 @@ const SignIn: FC<SignInProps> = (props) => {
   return (
     <div>
       <h1 className={styles["page-title"]}>Sign in to DevsNet</h1>
-      <SignInFormContainer onSubmit={onSignInFormSubmit} />
+      <SignInFormContainer onSubmit={onSignInFormSubmit} captchaUrl={props.captchaUrl} />
     </div>
   );
 };
 
 const mapStateToProps = (state: RootState) => ({
   isAuth: state.auth.isAuth,
+  captchaUrl: state.auth.captchaUrl,
 });
 
 export default connect(mapStateToProps, { login })(SignIn);
