@@ -1,4 +1,5 @@
 import { useState, type FC } from "react";
+import cn from "classnames";
 import styles from "./Pagination.module.css";
 
 type PaginationProps = {
@@ -49,7 +50,7 @@ export const Pagination: FC<PaginationProps> = ({
           .map((page, i) => (
             <li key={"page-" + i}>
               <button
-                className={page === currentPage ? styles["selected-page"] : undefined}
+                className={cn(styles["page"], {[styles["selected"]]: page === currentPage})}
                 onClick={() => setCurrentPage(page)}
               >
                 {page}

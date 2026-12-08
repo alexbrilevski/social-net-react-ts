@@ -13,7 +13,7 @@
   padding: 0;
 }
 
-.pagination button {
+.page {
   display: block;
   padding: 2px 8px;
   background: var(--button-bg);
@@ -22,7 +22,7 @@
   color: var(--button-color);
 }
 
-.pagination .selected-page {
+.selected {
   background: var(--accent-bg);
   border-color: var(--accent-border);
   color: var(--accent);
