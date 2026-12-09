@@ -1,7 +1,7 @@
 import { Component, lazy, type ComponentType } from "react";
 import { compose } from "redux";
 import { connect, Provider } from "react-redux";
-import { BrowserRouter, Route, withRouter } from "react-router-dom";
+import { BrowserRouter, Route, Switch, withRouter } from "react-router-dom";
 import { initializeApp } from "./store/appReducer";
 import { store, type RootState } from "./store/store";
 import Preloader from "./components/UI/Preloader/Preloader";
@@ -47,10 +47,13 @@ class App extends Component<AppProps> {
         <HeaderContainer />
         <Sidebar />
         <main className="main-content">
-          <Route path="/login" render={() => <SignInContainer />} />
-          <Route path="/profile/:userId?" render={() => <SuspendedProfilePage />} />
-          <Route path="/messages/:chatId?" render={() => <SuspendedMessagesPage />} />
-          <Route path="/users" render={() => <UsersContainer />} />
+          <Switch>
+            <Route path="/login" render={() => <SignInContainer />} />
+            <Route path="/profile/:userId?" render={() => <SuspendedProfilePage />} />
+            <Route path="/messages/:chatId?" render={() => <SuspendedMessagesPage />} />
+            <Route path="/users" render={() => <UsersContainer />} />
+            <Route path="*" render={() => <div>Error 404: Page not found</div>}/>
+          </Switch>
         </main>
       </div>
     );
