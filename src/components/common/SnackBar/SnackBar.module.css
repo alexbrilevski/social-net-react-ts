@@ -1,0 +1,10 @@
+.snack-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 40px;
+  padding: var(--indent-s) var(--indent-base);
+  background: #fef4f1;
+  color: red;
+  border: 1px solid red;
+  border-radius: 5px;
+}

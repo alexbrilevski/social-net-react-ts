@@ -4,6 +4,7 @@ import type { UserPhotos } from "../models/user";
 import { generateId } from "../utils/helpers";
 import type { RootThunk } from "./store";
 import { profileAPI } from "../api/api";
+import { setAppError } from "./appReducer";
 
 const DUMMY_POSTS = [
   { id: "p1", postText: "Some text 1", likesCount: 2 },
@@ -126,9 +127,20 @@ export const getUserStatus = (userId: number): RootThunk => {
 
 export const updateUserStatus = (newStatus: string): RootThunk => {
   return async (dispatch) => {
-    const data = await profileAPI.updateUserStatus(newStatus);
-    if (data.resultCode === 0) {
-      dispatch(setUserStatus(newStatus));
+    try {
+      let data = await profileAPI.updateUserStatus(newStatus);
+      if (data.resultCode === 0) {
+        dispatch(setUserStatus(newStatus));
+      } else {
+        const errorMessage =
+          data.messages.length > 1
+            ? data.messages.join(". ")
+            : data.messages[0];
+        dispatch(setAppError(errorMessage));
+      }
+    } catch (error) {
+      const errorMessage = (error as { message: string }).message;
+      dispatch(setAppError(errorMessage));
     }
   };
 };

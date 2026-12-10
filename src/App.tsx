@@ -2,7 +2,7 @@ import { Component, lazy, type ComponentType } from "react";
 import { compose } from "redux";
 import { connect, Provider } from "react-redux";
 import { BrowserRouter, Route, Switch, withRouter } from "react-router-dom";
-import { initializeApp } from "./store/appReducer";
+import { initializeApp, setAppError } from "./store/appReducer";
 import { store, type RootState } from "./store/store";
 import Preloader from "./components/UI/Preloader/Preloader";
 import HeaderContainer from "./components/Header/HeaderContainer";
@@ -11,13 +11,17 @@ import SignInContainer from "./pages/SignIn/SignIn";
 import UsersContainer from "./pages/Users/UsersContainer";
 import "./App.css";
 import { withSuspense } from "./components/hoc/withSuspense";
+import { SnackBar } from "./components/common/SnackBar/SnackBar";
 
 type MapStateToProps = {
   isInitialized: boolean,
+  error: string | null,
 };
 
 type MapDispatchToProps = {
   initializeApp: () => void,
+  catchAllUnhandledAppErrors: () => void,
+  setAppError: (error: string | null) => void,
 };
 
 type AppProps = MapStateToProps & MapDispatchToProps;
@@ -30,12 +34,24 @@ const SuspendedMessagesPage = withSuspense(MessagesContainer);
 
 const mapStateToProps = (state: RootState): MapStateToProps => ({
   isInitialized: state.app.isInitialized,
+  error: state.app.error,
 });
 
 class App extends Component<AppProps> {
+  catchAllUnhandledAppErrors = (e: PromiseRejectionEvent) => {
+    console.log(e);
+    const errorMessage = e.reason.message + ": " + e.reason.response.statusText;
+    this.props.setAppError(errorMessage);
+  };
+
   componentDidMount() {
     this.props.initializeApp();
+    window.addEventListener("unhandledrejection", this.catchAllUnhandledAppErrors);
   }
+
+  componentWillUnmount() {
+    window.removeEventListener("unhandledrejection", this.catchAllUnhandledAppErrors);
+  };
 
   render() {
     if (!this.props.isInitialized) {
@@ -52,9 +68,10 @@ class App extends Component<AppProps> {
             <Route path="/profile/:userId?" render={() => <SuspendedProfilePage />} />
             <Route path="/messages/:chatId?" render={() => <SuspendedMessagesPage />} />
             <Route path="/users" render={() => <UsersContainer />} />
-            <Route path="*" render={() => <div>Error 404: Page not found</div>}/>
+            <Route path="*" render={() => <div>Error 404: Page not found</div>} />
           </Switch>
         </main>
+        {this.props.error && <SnackBar error={this.props.error} />}
       </div>
     );
   }
@@ -62,14 +79,14 @@ class App extends Component<AppProps> {
 
 const AppContainer = compose<ComponentType>(
   withRouter,
-  connect(mapStateToProps, {initializeApp})
+  connect(mapStateToProps, { initializeApp, setAppError })
 )(App);
 
 const SocialNetApp = () => {
   return (
     <BrowserRouter>
       <Provider store={store}>
-        <AppContainer/>
+        <AppContainer />
       </Provider>
     </BrowserRouter>
   );
