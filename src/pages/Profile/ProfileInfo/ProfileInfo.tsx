@@ -1,10 +1,9 @@
 import { Component, type ChangeEvent, type FC } from "react";
 import type { ProfileContacts, ProfileType } from "../../../models/profile";
 import defaultAvatar from "../../../assets/images/man_avatar.png";
-
-import styles from "./ProfileInfo.module.css";
 import { ProfileStatus } from "./ProfileStatus";
-import ProfileDataForm from "./ProfileDataForm";
+import ProfileForm from "./ProfileForm";
+import styles from "./ProfileInfo.module.css";
 
 type ProfileInfoProps = {
   isOwner: boolean,
@@ -102,7 +101,7 @@ class ProfileInfo extends Component<ProfileInfoProps> {
           updateUserStatus={updateUserStatus}
         />
         {this.state.editMode ? (
-          <ProfileDataForm 
+          <ProfileForm 
             profile={profile} 
             initialValues={profile} 
             onSubmit={this.saveProfileData}

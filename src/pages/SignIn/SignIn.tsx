@@ -5,7 +5,7 @@ import { Redirect } from "react-router-dom";
 import type { RootState } from "../../store/store";
 import { login } from "../../store/authReducer";
 import { required } from "../../utils/validators";
-import { createField, Input } from "../../components/common/FormControls/FormControls";
+import { createField, Input, type GetStringKeys } from "../../components/common/FormControls/FormControls";
 import styles from "./SignIn.module.css";
 
 type SignInFormData = {
@@ -18,6 +18,8 @@ type SignInFormData = {
 type SignInFormProps = {
   captchaUrl: string | null,
 };
+
+type LoginFormFieldNames = GetStringKeys<SignInFormData>;
 
 type MapStateToProps = {
   isAuth: boolean,
@@ -34,12 +36,12 @@ const SignInForm: FC<InjectedFormProps<SignInFormData, SignInFormProps> & SignIn
   return (
     <form onSubmit={props.handleSubmit} className={styles["signin-form"]}>
       {props.error && <div className={styles["form-error"]}>{props.error}</div>}
-      {createField(Input, "email", "email", "Email", "email", [required])}
-      {createField(Input, "password", "password", "Password", "password", [required])}
-      {createField(Input, "checkbox", "remember-me", "Remember me", "checkbox", [])}
+      {createField<LoginFormFieldNames>(Input, "email", "email", "Email", "email", [required])}
+      {createField<LoginFormFieldNames>(Input, "password", "password", "Password", "password", [required])}
+      {createField<LoginFormFieldNames>(Input, "rememberMe", "remember-me", "Remember me", "checkbox", [])}
 
-      {props.captchaUrl && <img src={props.captchaUrl} alt={"captcha"}/>}
-      {props.captchaUrl && createField(Input, "captcha", "captcha", "Symbols on the image", undefined, [required])}
+      {props.captchaUrl && <img src={props.captchaUrl} alt={"captcha"} />}
+      {props.captchaUrl && createField<LoginFormFieldNames>(Input, "captcha", "captcha", "Symbols on the image", undefined, [required])}
 
       <div className="form-actions">
         <button>Sign in</button>

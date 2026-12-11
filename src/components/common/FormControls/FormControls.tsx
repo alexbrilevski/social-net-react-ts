@@ -3,6 +3,8 @@ import { Field, type WrappedFieldMetaProps, type WrappedFieldProps } from "redux
 import type { FieldValidator } from "../../../utils/validators";
 import s from "./FormControls.module.css";
 
+export type GetStringKeys<T> = Extract<keyof T, string>;
+
 type FormControlsProps = {
   meta: WrappedFieldMetaProps,
   children?: ReactNode,
