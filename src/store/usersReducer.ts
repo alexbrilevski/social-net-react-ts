@@ -1,7 +1,8 @@
 import type { Dispatch } from "redux";
 import type { User } from "../models/user";
 import type { RootThunk } from "./store";
-import { followAPI, usersAPI, type APIResponseData } from "../api/api";
+import { ResultCode, type APIResponseData } from "../api/api";
+import { followAPI, usersAPI } from "../api/usersApi";
 
 const USERS_ACTIONS = {
   SET_USERS: "social-net/users/SET-USERS",
@@ -130,7 +131,7 @@ const followUnfollowFlow = async (
 ) => {
   dispatch(toggleFollowingProgress(true, userId));
   let data = await apiMethod(userId);
-  if (data.resultCode === 0) dispatch(actionCreator(userId));
+  if (data.resultCode === ResultCode.Success) dispatch(actionCreator(userId));
   dispatch(toggleFollowingProgress(false, userId));
 };
 

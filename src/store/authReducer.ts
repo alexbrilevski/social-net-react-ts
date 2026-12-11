@@ -1,6 +1,9 @@
 import { stopSubmit } from "redux-form";
 import type { RootThunk } from "./store";
-import { authAPI, profileAPI, securityAPI } from "../api/api";
+import { authAPI } from "../api/authApi";
+import { profileAPI } from "../api/profileApi";
+import { securityAPI } from "../api/securityApi";
+import { ResultCode } from "../api/api";
 
 const AUTH_ACTIONS = {
   SET_AUTH_USER_DATA: "social-net/auth/SET_AUTH_USER_DATA",
@@ -72,7 +75,7 @@ export const setCaptchaUrl = (captchaUrl: string) => {
 // Thunk Creators
 export const getAuthUserData = (): RootThunk => async (dispatch) => {
   const data = await authAPI.me();
-  if (data.resultCode === 0) {
+  if (data.resultCode === ResultCode.Success) {
     const { id, email, login } = data.data;
     dispatch(setAuthUserData(id, email, login, true));
     const authUserProfile = await profileAPI.getUserProfile(id);
@@ -95,10 +98,10 @@ export const login = (
 ): RootThunk => {
   return async (dispatch) => {
     const data = await authAPI.login(email, password, rememberMe, captcha);
-    if (data.resultCode === 0) {
+    if (data.resultCode === ResultCode.Success) {
       dispatch(getAuthUserData());
     } else {
-      if (data.resultCode === 10) {
+      if (data.resultCode === ResultCode.CaptchaIsRequired) {
         dispatch(getCaptchaUrl());
       }
 
@@ -111,7 +114,7 @@ export const login = (
 
 export const logout = (): RootThunk => async (dispatch) => {
   const data = await authAPI.logout();
-  if (data.resultCode === 0) {
+  if (data.resultCode === ResultCode.Success) {
     dispatch(setAuthUserData(0, "", "", false));
   }
 };

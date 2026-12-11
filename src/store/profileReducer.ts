@@ -3,7 +3,8 @@ import type { ProfileType } from "../models/profile";
 import type { UserPhotos } from "../models/user";
 import { generateId } from "../utils/helpers";
 import type { RootThunk } from "./store";
-import { profileAPI } from "../api/api";
+import { ResultCode } from "../api/api";
+import { profileAPI } from "../api/profileApi";
 import { setAppError } from "./appReducer";
 
 const DUMMY_POSTS = [
@@ -129,7 +130,7 @@ export const updateUserStatus = (newStatus: string): RootThunk => {
   return async (dispatch) => {
     try {
       let data = await profileAPI.updateUserStatus(newStatus);
-      if (data.resultCode === 0) {
+      if (data.resultCode === ResultCode.Success) {
         dispatch(setUserStatus(newStatus));
       } else {
         const errorMessage =
@@ -149,7 +150,7 @@ export const saveAvatar = (file: File): RootThunk => {
   return async (dispatch) => {
     const data = await profileAPI.saveUserAvatar(file);
 
-    if (data.resultCode === 0) {
+    if (data.resultCode === ResultCode.Success) {
       dispatch(setUserPhotos(data.data.photos));
     }
   };
@@ -161,7 +162,7 @@ export const saveProfile = (profile: ProfileType): RootThunk => {
 
     const data = await profileAPI.saveUserProfile(profile);
 
-    if (data.resultCode === 0) {
+    if (data.resultCode === ResultCode.Success) {
       dispatch(getUserProfile(userId as number));
     } else {
       const message =
