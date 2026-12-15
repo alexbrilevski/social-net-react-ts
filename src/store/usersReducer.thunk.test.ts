@@ -13,11 +13,11 @@ import {
   unfollowUser,
 } from "./usersReducer";
 
-jest.mock("../api/usersApi");
-const usersAPIMock = usersAPI as jest.Mocked<typeof usersAPI>;
-const followAPIMock = followAPI as jest.Mocked<typeof followAPI>;
-const dispatchMock = jest.fn();
-const getStateMock = jest.fn();
+vi.mock("../api/usersApi");
+const usersAPIMock = vi.mocked(usersAPI);
+const followAPIMock = vi.mocked(followAPI);
+const dispatchMock = vi.fn();
+const getStateMock = vi.fn();
 
 const usersAPIResponseData: UsersResponseData = {
   items: [],
@@ -48,7 +48,7 @@ test("Thunk fetchUsers should work correctly", async () => {
 
   await thunk(dispatchMock, getStateMock, {});
 
-  expect(dispatchMock).toBeCalledTimes(5);
+  expect(dispatchMock).toHaveBeenCalledTimes(5);
   expect(dispatchMock).toHaveBeenNthCalledWith(1, toggleIsFetching(true));
   expect(dispatchMock).toHaveBeenNthCalledWith(2, setCurrentPage(page));
   expect(dispatchMock).toHaveBeenNthCalledWith(3, toggleIsFetching(false));
@@ -70,7 +70,7 @@ test("Thunk follow should work correctly", async () => {
 
   await thunk(dispatchMock, getStateMock, {});
 
-  expect(dispatchMock).toBeCalledTimes(3);
+  expect(dispatchMock).toHaveBeenCalledTimes(3);
   expect(dispatchMock).toHaveBeenNthCalledWith(
     1,
     toggleFollowingProgress(true, userID),
@@ -92,7 +92,7 @@ test("Thunk unfollow should work correctly", async () => {
 
   await thunk(dispatchMock, getStateMock, {});
 
-  expect(dispatchMock).toBeCalledTimes(3);
+  expect(dispatchMock).toHaveBeenCalledTimes(3);
   expect(dispatchMock).toHaveBeenNthCalledWith(
     1,
     toggleFollowingProgress(true, userID),

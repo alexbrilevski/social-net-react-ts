@@ -8,7 +8,7 @@ describe("ProfileStatus Class component", () => {
       <ProfileStatus status={"Something"} updateUserStatus={mockCallback}/>
     );
     const root = component.root;
-    expect(root.instance.state.status).toBe("Something");
+    expect(root.instance.state.statusText).toBe("Something");
   });
 
   test("After creation <span> should be displayed", async () => {

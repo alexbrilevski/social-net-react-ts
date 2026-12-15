@@ -2,10 +2,10 @@ import { authAPI, type AuthMeResponseData } from "../api/authApi";
 import { type APIResponseData, ResultCode } from "../api/api";
 import { getAuthUserData, login, logout, setAuthUserData } from "./authReducer";
 
-jest.mock("../api/authApi");
-const authAPIMock = authAPI as jest.Mocked<typeof authAPI>;
-const dispatchMock = jest.fn();
-const getStateMock = jest.fn();
+vi.mock("../api/authApi");
+const authAPIMock = vi.mocked(authAPI);
+const dispatchMock = vi.fn();
+const getStateMock = vi.fn();
 
 const meResponseData: APIResponseData<AuthMeResponseData> = {
   resultCode: ResultCode.Success,
@@ -54,7 +54,7 @@ test("Thunk getAuthUserData should work correctly", async () => {
 
   await thunk(dispatchMock, getStateMock, {});
 
-  expect(dispatchMock).toBeCalledTimes(1);
+  expect(dispatchMock).toHaveBeenCalledTimes(1);
   expect(dispatchMock).toHaveBeenNthCalledWith(
     1,
     setAuthUserData(id, email, login, true),
@@ -69,7 +69,7 @@ test("Thunk login should work correctly", async () => {
 
   await thunk(dispatchMock, getStateMock, {});
 
-  expect(dispatchMock).toBeCalledTimes(1);
+  expect(dispatchMock).toHaveBeenCalledTimes(1);
 });
 
 test("Thunk logout should work correctly", async () => {
@@ -79,7 +79,7 @@ test("Thunk logout should work correctly", async () => {
 
   await thunk(dispatchMock, getStateMock, {});
 
-  expect(dispatchMock).toBeCalledTimes(1);
+  expect(dispatchMock).toHaveBeenCalledTimes(1);
   expect(dispatchMock).toHaveBeenNthCalledWith(
     1,
     setAuthUserData(null, null, null, false),
