@@ -1,4 +1,4 @@
-import { axiosInstance, type APIResponseData } from "./api";
+import { axiosInstance, type APIResponseData, type ResultCodeValue } from "./api";
 
 export type AuthMeResponseData = {
     id: number,
@@ -19,7 +19,7 @@ export const authAPI = {
     captcha: string | null = null,
   ) {
     return axiosInstance
-      .post<APIResponseData<{userId: number}>>(
+      .post<APIResponseData<{userId: number}, ResultCodeValue>>(
         "auth/login", 
         { email, password, rememberMe, captcha }
       )

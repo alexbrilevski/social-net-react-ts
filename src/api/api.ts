@@ -12,11 +12,17 @@ export const ResultCode = {
   Success: 0,
   Error: 1,
   CaptchaIsRequired: 10,
-} as const; 
+} as const;
 
+export type ResultCodeValue = (typeof ResultCode)[keyof typeof ResultCode];
 
-export type APIResponseData<T = {}> = {
-  data: T,
-  resultCode: number,
+type CommonResultCode = typeof ResultCode.Success | typeof ResultCode.Error;
+
+export type APIResponseData<
+  D = {},
+  RC extends ResultCodeValue = CommonResultCode,
+> = {
+  data: D,
+  resultCode: RC,
   messages: Array<string>,
 };
