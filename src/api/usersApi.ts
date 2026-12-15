@@ -1,7 +1,7 @@
 import type { User } from "../models/user";
 import { axiosInstance, type APIResponseData } from "./api";
 
-type UsersResponseData = {
+export type UsersResponseData = {
   items: User[],
   totalCount: number,
   error: string,

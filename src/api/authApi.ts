@@ -1,6 +1,6 @@
 import { axiosInstance, type APIResponseData } from "./api";
 
-type AuthResponseData = {
+export type AuthMeResponseData = {
     id: number,
     email: string,
     login: string,
@@ -9,7 +9,7 @@ type AuthResponseData = {
 export const authAPI = {
   me() {
     return axiosInstance
-      .get<APIResponseData<AuthResponseData>>("auth/me")
+      .get<APIResponseData<AuthMeResponseData>>("auth/me")
       .then(response => response.data);
   },
   login(
