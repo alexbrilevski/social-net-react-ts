@@ -47,9 +47,9 @@ export const authReducer = (
 
 // Action Creators
 export const setAuthUserData = (
-  userId: number,
-  email: string,
-  login: string,
+  userId: number | null,
+  email: string | null,
+  login: string | null,
   isAuth: boolean,
 ) => {
   return {
@@ -115,7 +115,7 @@ export const login = (
 export const logout = (): RootThunk => async (dispatch) => {
   const data = await authAPI.logout();
   if (data.resultCode === ResultCode.Success) {
-    dispatch(setAuthUserData(0, "", "", false));
+    dispatch(setAuthUserData(null, null, null, false));
   }
 };
 
