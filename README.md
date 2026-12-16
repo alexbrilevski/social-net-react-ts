@@ -1,73 +1,74 @@
-# React + TypeScript + Vite
+# Social Net
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A social network client with user profiles, following and authentication.
 
-Currently, two official plugins are available:
+Built with React 19, TypeScript and Redux, with a [backend](https://github.com/alexbrilevski/social-net-backend) on Express and MongoDB. The client covers classic patterns that are still common in production codebases: class components, higher-order components, `connect` and hand-written reducers.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Authentication:** login and logout, with a captcha after repeated failed attempts
+- **Profiles:** view any user, edit your own details, contacts and status, upload a photo
+- **Users:** paginated list with follow and unfollow
+- **Messages and posts:** UI prototypes that keep data in the Redux store only
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+| Area | Tools |
+|---|---|
+| UI | React 19, TypeScript, CSS Modules |
+| State | Redux, Redux Thunk, Reselect |
+| Forms | Redux Form |
+| Routing | React Router 5 |
+| HTTP | Axios |
+| Testing | Vitest |
+| Tooling | Vite, ESLint, Yarn |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Implementation notes
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Actions, thunks and API responses are typed, including generic result codes.
+- Profile and Messages pages are loaded on demand through a `withSuspense` higher-order component.
+- Unhandled request errors are caught globally and shown in a snackbar.
+- Tests cover the reducers and the auth and users thunks.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Getting started
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+You need Node.js 24 or newer, Yarn 4 and MongoDB.
+
+The app works with its own REST API, built with Express and MongoDB: [social-net-backend](https://github.com/alexbrilevski/social-net-backend). Start it first by following its README, so that it runs on `http://localhost:5000`. Then add demo users from the backend folder:
+
+```bash
+yarn seed
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Start the client:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+yarn install
+yarn dev
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Open `http://localhost:3000` and sign in as `demo1@example.com` with the password `demo-password`.
+
+The API address is set in `src/api/api.ts`.
+
+## Scripts
+
+| Command | Description |
+|---|---|
+| `yarn dev` | Start the development server |
+| `yarn build` | Check types and build for production |
+| `yarn preview` | Preview the production build |
+| `yarn test` | Run tests in watch mode |
+| `yarn lint` | Run ESLint |
+
+## Project structure
+
+```
+src/
+  api/          Axios instance and API modules
+  components/   shared components and higher-order components
+  models/       shared types
+  pages/        Profile, Users, Messages, SignIn
+  store/        reducers, thunks, selectors and their tests
+  utils/        helpers and form validators
 ```
