@@ -16,12 +16,12 @@ export const usersAPI = {
 };
 
 export const followAPI = {
-  follow(userId: number) {
+  follow(userId: string) {
     return axiosInstance
       .post<APIResponseData>(`follow/${userId}`, {})
       .then(response => response.data);
   },
-  unfollow(userId: number) {
+  unfollow(userId: string) {
     return axiosInstance
       .delete<APIResponseData>(`follow/${userId}`)
       .then(response => response.data);

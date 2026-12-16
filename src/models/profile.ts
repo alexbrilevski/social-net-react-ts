@@ -12,7 +12,7 @@ export type ProfileContacts = {
 }
 
 export type ProfileType = {
-  userId: number,
+  userId: string,
   fullName: string,
   aboutMe?: string,
   lookingForAJob: boolean,

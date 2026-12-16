@@ -65,7 +65,7 @@ test("Thunk fetchUsers should work correctly", async () => {
 test("Thunk follow should work correctly", async () => {
   followAPIMock.follow.mockReturnValue(Promise.resolve(followAPIResponseData));
 
-  const userID = 1;
+  const userID = "1";
   const thunk = follow(userID);
 
   await thunk(dispatchMock, getStateMock, {});
@@ -87,7 +87,7 @@ test("Thunk unfollow should work correctly", async () => {
     Promise.resolve(followAPIResponseData),
   );
 
-  const userID = 2;
+  const userID = "2";
   const thunk = unfollow(userID);
 
   await thunk(dispatchMock, getStateMock, {});

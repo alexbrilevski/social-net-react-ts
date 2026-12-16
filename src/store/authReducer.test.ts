@@ -22,7 +22,7 @@ beforeEach(() => {
 
 test("Authorised user data should be set to state", () => {
   const userData = {
-    userId: 2,
+    userId: "2",
     email: "mail@example.com",
     login: "User",
     isAuth: true,

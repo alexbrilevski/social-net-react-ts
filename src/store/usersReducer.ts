@@ -31,7 +31,7 @@ const initState = {
   pageSize: 25,
   currentPage: 1,
   isFetching: false,
-  followingInProgress: [] as Array<number>,
+  followingInProgress: [] as Array<string>,
 };
 
 export const usersReducer = (
@@ -106,10 +106,10 @@ export const setTotalUsersCount = (totalCount: number) => {
 export const setCurrentPage = (pageNumber: number) => {
   return { type: USERS_ACTIONS.SET_CURRENT_PAGE, currentPage: pageNumber };
 };
-export const followUser = (id: number) => {
+export const followUser = (id: string) => {
   return { type: USERS_ACTIONS.FOLLOW_USER, id };
 };
-export const unfollowUser = (id: number) => {
+export const unfollowUser = (id: string) => {
   return { type: USERS_ACTIONS.UNFOLLOW_USER, id };
 };
 export const toggleIsFetching = (isFetching: boolean) => {
@@ -117,7 +117,7 @@ export const toggleIsFetching = (isFetching: boolean) => {
 };
 export const toggleFollowingProgress = (
   inProgress: boolean,
-  userId: number,
+  userId: string,
 ) => {
   return { type: USERS_ACTIONS.TOGGLE_FOLLOWING_PROGRESS, inProgress, userId };
 };
@@ -125,9 +125,9 @@ export const toggleFollowingProgress = (
 // Utils
 const followUnfollowFlow = async (
   dispatch: Dispatch<UserActions>,
-  actionCreator: (userId: number) => UserActions,
-  apiMethod: (userId: number) => Promise<APIResponseData>,
-  userId: number,
+  actionCreator: (userId: string) => UserActions,
+  apiMethod: (userId: string) => Promise<APIResponseData>,
+  userId: string,
 ) => {
   dispatch(toggleFollowingProgress(true, userId));
   let data = await apiMethod(userId);
@@ -148,7 +148,7 @@ export const fetchUsers = (page: number, pageSize: number): RootThunk => {
   };
 };
 
-export const follow = (userId: number): RootThunk => {
+export const follow = (userId: string): RootThunk => {
   return async (dispatch) => {
     await followUnfollowFlow(
       dispatch,
@@ -159,7 +159,7 @@ export const follow = (userId: number): RootThunk => {
   };
 };
 
-export const unfollow = (userId: number): RootThunk => {
+export const unfollow = (userId: string): RootThunk => {
   return async (dispatch) => {
     await followUnfollowFlow(
       dispatch,

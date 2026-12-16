@@ -45,7 +45,7 @@ test("Post with corresponding Id should be deleted from state", () => {
 
 test("Profile data should be immutably added to state", () => {
   const profileData: ProfileType = {
-    userId: 1,
+    userId: "1",
     lookingForAJob: true,
     lookingForAJobDescription: "",
     fullName: "User",

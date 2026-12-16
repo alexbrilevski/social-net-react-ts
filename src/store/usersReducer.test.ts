@@ -16,21 +16,21 @@ beforeEach(() => {
   state = {
     users: [
       {
-        id: 1,
+        id: "1",
         name: "Dmitri K.",
         status: "I am looking for a job right now...",
         photos: { small: "", large: "" },
         followed: false,
       },
       {
-        id: 2,
+        id: "2",
         name: "Svetlana D.",
         status: "I am so pretty",
         photos: { small: "", large: "" },
         followed: false,
       },
       {
-        id: 3,
+        id: "3",
         name: "Sergei S.",
         status: "I like football!!!",
         photos: { small: "", large: "" },
@@ -46,7 +46,7 @@ beforeEach(() => {
 });
 
 test("Correct user should be followed", () => {
-  const userId = 2;
+  const userId = "2";
 
   const newState = usersReducer(state, followUser(userId));
 
@@ -57,7 +57,7 @@ test("Correct user should be followed", () => {
 });
 
 test("Correct user should be unfollowed", () => {
-  const userId = 3;
+  const userId = "3";
 
   const newState = usersReducer(state, unfollowUser(userId));
 
@@ -70,28 +70,28 @@ test("Correct user should be unfollowed", () => {
 test("Users should be correctly added to initial array", () => {
   const newUsers = [
     {
-      id: 1,
+      id: "1",
       name: "Dmitri K.",
       status: "I am looking for a job right now...",
       photos: { small: "", large: "" },
       followed: false,
     },
     {
-      id: 2,
+      id: "2",
       name: "Svetlana D.",
       status: "I am so pretty",
       photos: { small: "", large: "" },
       followed: false,
     },
     {
-      id: 3,
+      id: "3",
       name: "Sergei S.",
       status: "I like football!!!",
       photos: { small: "", large: "" },
       followed: true,
     },
     {
-      id: 4,
+      id: "4",
       avatarUrl: "",
       name: "Andrew T.",
       status: "I am free to help you to create good Video Production",
@@ -99,7 +99,7 @@ test("Users should be correctly added to initial array", () => {
       followed: true,
     },
     {
-      id: 5,
+      id: "5",
       avatarUrl: "",
       name: "Alex B.",
       status: "I am studying in IT-Incubator! It's really cool!",
@@ -148,7 +148,7 @@ test("Status isFetching should be correctly updated", () => {
 });
 
 test("FollowingInProgress array should be correctly updated", () => {
-  const userId = 2;
+  const userId = "2";
 
   const newState = usersReducer(state, toggleFollowingProgress(true, userId));
   const newStateAlt = usersReducer(newState, toggleFollowingProgress(false, userId));

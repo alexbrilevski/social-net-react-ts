@@ -113,13 +113,13 @@ export const setUserPhotos = (photos: UserPhotos) => {
 
 // Thunk Creators
 export const getUserProfile =
-  (userId: number): RootThunk =>
+  (userId: string): RootThunk =>
   async (dispatch) => {
     const data = await profileAPI.getUserProfile(userId);
     dispatch(setUserProfile(data));
   };
 
-export const getUserStatus = (userId: number): RootThunk => {
+export const getUserStatus = (userId: string): RootThunk => {
   return async (dispatch) => {
     const data = await profileAPI.getUserStatus(userId);
     dispatch(setUserStatus(data));
@@ -163,7 +163,7 @@ export const saveProfile = (profile: ProfileType): RootThunk => {
     const data = await profileAPI.saveUserProfile(profile);
 
     if (data.resultCode === ResultCode.Success) {
-      dispatch(getUserProfile(userId as number));
+      dispatch(getUserProfile(userId as string));
     } else {
       const message =
         data.messages.length > 0 ? data.messages[0] : "Some error";

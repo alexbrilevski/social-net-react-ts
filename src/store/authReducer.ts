@@ -19,7 +19,7 @@ export type AuthAction =
   | ReturnType<typeof setCaptchaUrl>;
 
 const initState = {
-  userId: null as number | null,
+  userId: null as string | null,
   email: null as string | null,
   login: null as string | null,
   fullName: null as string | null,
@@ -47,7 +47,7 @@ export const authReducer = (
 
 // Action Creators
 export const setAuthUserData = (
-  userId: number | null,
+  userId: string | null,
   email: string | null,
   login: string | null,
   isAuth: boolean,

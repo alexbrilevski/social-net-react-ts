@@ -4,7 +4,7 @@ export type UserPhotos = {
 };
 
 export type User = {
-  id: number;
+  id: string;
   name: string;
   status: string;
   photos: UserPhotos;

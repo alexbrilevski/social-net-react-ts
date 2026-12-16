@@ -5,7 +5,7 @@ import { logout } from "../../store/authReducer";
 import Header from "./Header";
 
 type MapStateToProps = {
-  userId: number | null,
+  userId: string | null,
   fullName: string | null,
   photo: string | null,
   isAuth: boolean,

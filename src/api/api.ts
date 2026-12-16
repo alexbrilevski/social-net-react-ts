@@ -1,11 +1,8 @@
 import axios from "axios";
 
 export const axiosInstance = axios.create({
-  baseURL: "https://social-network.samuraijs.com/api/1.0/",
+  baseURL: "http://localhost:5000/api/1.0/",
   withCredentials: true,
-  headers: {
-    "API-KEY": "07a6853a-00ae-46be-89bd-7635822fedbc",
-  },
 });
 
 export const ResultCode = {

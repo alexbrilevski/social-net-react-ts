@@ -22,8 +22,8 @@ type MapStateToProps = UsersPageState;
 
 type MapDispatchToProps = {
   fetchUsers: (currentPage: number, pageSize: number) => void,
-  follow: (id: number) => void,
-  unfollow: (id: number) => void,
+  follow: (id: string) => void,
+  unfollow: (id: string) => void,
 };
 
 type UsersContainerProps = MapStateToProps & MapDispatchToProps;
@@ -50,11 +50,11 @@ class UsersContainer extends Component<UsersContainerProps> {
     this.props.fetchUsers(pageNumber, this.props.pageSize);
   }
 
-  followUser(userId: number) {
+  followUser(userId: string) {
     this.props.follow(userId);
   }
 
-  unfollowUser(userId: number) {
+  unfollowUser(userId: string) {
     this.props.unfollow(userId);
   }
 

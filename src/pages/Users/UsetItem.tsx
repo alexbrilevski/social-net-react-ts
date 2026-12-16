@@ -6,9 +6,9 @@ import defaultUserAvatar from "../../assets/images/man_avatar.png";
 
 type UserItemProps = {
   user: User,
-  followingInProgress: Array<number>,
-  follow: (id: number) => void,
-  unfollow: (id: number) => void,
+  followingInProgress: Array<string>,
+  follow: (id: string) => void,
+  unfollow: (id: string) => void,
 };
 
 export const UserItem: FC<UserItemProps> = ({ user, followingInProgress, follow, unfollow }) => {

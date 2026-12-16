@@ -5,12 +5,12 @@ import { axiosInstance, type APIResponseData } from "./api";
 type ProfileResponseData = ProfileType;
 
 export const profileAPI = {
-  getUserProfile(userId: number) {
+  getUserProfile(userId: string) {
     return axiosInstance
       .get<ProfileResponseData>(`profile/${userId}`)
       .then((response) => response.data);
   },
-  getUserStatus(userId: number) {
+  getUserStatus(userId: string) {
     return axiosInstance
       .get<string>(`profile/status/${userId}`)
       .then((response) => response.data);

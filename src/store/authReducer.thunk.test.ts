@@ -11,7 +11,7 @@ const meResponseData: APIResponseData<AuthMeResponseData> = {
   resultCode: ResultCode.Success,
   messages: [],
   data: {
-    id: 1,
+    id: "1",
     email: "test@mail.com",
     login: "test",
   },
@@ -24,11 +24,11 @@ const loginRequestParams = {
   captcha: "",
 };
 
-const loginResponseData: APIResponseData<{ userId: number }> = {
+const loginResponseData: APIResponseData<{ userId: string }> = {
   resultCode: ResultCode.Success,
   messages: [],
   data: {
-    userId: 1,
+    userId: "1",
   },
 };
 

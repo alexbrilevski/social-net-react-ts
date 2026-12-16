@@ -5,7 +5,7 @@ import defaultAvatar from "../../assets/images/man_avatar.png";
 import styles from "./Header.module.css";
 
 type HeaderProps = {
-  userId: number | null,
+  userId: string | null,
   fullName: string | null,
   photo: string | null,
   isAuth: boolean,

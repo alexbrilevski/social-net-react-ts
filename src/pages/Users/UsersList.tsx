@@ -9,10 +9,10 @@ type UsersListProps = {
   totalUsersCount: number,
   pageSize: number,
   currentPage: number,
-  followingInProgress: Array<number>,
+  followingInProgress: Array<string>,
   setCurrentPage: (pageNumber: number) => void,
-  followUser: (userId: number) => void,
-  unfollowUser: (userId: number) => void,
+  followUser: (userId: string) => void,
+  unfollowUser: (userId: string) => void,
 };
 
 export const UsersList: FC<UsersListProps> = (props) => {

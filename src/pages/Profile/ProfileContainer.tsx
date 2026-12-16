@@ -21,13 +21,13 @@ type PathParams = {
 type MapStateToProps = {
   profile: ProfileType | null,
   status: string,
-  authUserId: number | null,
+  authUserId: string | null,
   isAuth: boolean,
 };
 
 type MapDispatchToProps = {
-  getUserProfile: (userId: number) => void,
-  getUserStatus: (userId: number) => void,
+  getUserProfile: (userId: string) => void,
+  getUserStatus: (userId: string) => void,
   updateUserStatus: (status: string) => void,
   saveAvatar: (file: File) => void,
   saveProfile: (profile: ProfileType) => Promise<{}>,
@@ -46,7 +46,7 @@ const mapStateToProps = (state: RootState): MapStateToProps => {
 
 class ProfileContainer extends Component<ProfileContainerProps> {
   updateUserProfileData() {
-    let userId: number | null = Number(this.props.match.params.userId);
+    let userId: string | null = this.props.match.params.userId;
 
     if (!userId) {
       userId = this.props.authUserId;
